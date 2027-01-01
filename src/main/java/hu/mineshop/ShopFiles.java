@@ -471,18 +471,10 @@ final class ShopFiles {
    }
 
    private static ShopFiles.Meta builtin(String id) {
-      byte var2 = -1;
-      switch (id.hashCode()) {
-         case -766840204:
-            if (id.equals("redstone")) {
-               var2 = 0;
-            }
-         default:
-            return switch (var2) {
-               case 0 -> new ShopFiles.Meta("Redstone", "C43C3C", Material.REDSTONE, 20, true);
-               default -> null;
-            };
-      }
+      return switch (id) {
+         case "redstone" -> new ShopFiles.Meta("Redstone", "C43C3C", Material.REDSTONE, 20, true);
+         default -> null;
+      };
    }
 
    private static int digits(String key) {

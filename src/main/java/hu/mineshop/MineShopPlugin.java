@@ -314,8 +314,12 @@ public final class MineShopPlugin extends JavaPlugin implements Listener {
                      return true;
                   } else if (args.length > 0) {
                      if (args.length == 2 && "hologram".equalsIgnoreCase(args[0])) {
-                        if ("set".equalsIgnoreCase(args[1]) && sender instanceof Player player) {
-                           this.resetHologram.set(player);
+                        if ("set".equalsIgnoreCase(args[1])) {
+                           if (sender instanceof Player player) {
+                              this.resetHologram.set(player);
+                           } else {
+                              sender.sendMessage("Ezt a parancsot játékos használhatja.");
+                           }
                         } else if ("remove".equalsIgnoreCase(args[1])) {
                            this.resetHologram.remove(sender);
                         } else {
@@ -333,6 +337,22 @@ public final class MineShopPlugin extends JavaPlugin implements Listener {
                      );
                      return true;
                   }
+               }
+            );
+         Objects.requireNonNull(this.getCommand("economyreset"))
+            .setTabCompleter(
+               (sender, command, alias, args) -> {
+                  if (args.length == 1) {
+                     return List.of("hologram").stream()
+                        .filter(option -> option.startsWith(args[0].toLowerCase(Locale.ROOT)))
+                        .toList();
+                  }
+                  if (args.length == 2 && "hologram".equalsIgnoreCase(args[0])) {
+                     return List.of("set", "remove").stream()
+                        .filter(option -> option.startsWith(args[1].toLowerCase(Locale.ROOT)))
+                        .toList();
+                  }
+                  return List.of();
                }
             );
          Bukkit.getPluginManager().registerEvents(this, this);
