@@ -2,7 +2,7 @@ name: MineShop
 version: 1.0.0
 main: hu.mineshop.MineShopPlugin
 api-version: '26.3'
-softdepend: [Vault]
+softdepend: [Vault, PlaceholderAPI]
 libraries:
   - org.xerial:sqlite-jdbc:3.50.3.0
   - com.mysql:mysql-connector-j:9.3.0
@@ -11,6 +11,13 @@ commands:
     description: Megnyitja a kategóriás MineShopot
     usage: /shop
     aliases: [mineshop, ms]
+  economyreset:
+    description: Az economy reset azonnali futtatása
+    usage: /economyreset
+    permission: mineshop.economyreset
 permissions:
   mineshop.use:
     default: true
+  mineshop.economyreset:
+    description: Az economy reset parancs használata
+    default: op
