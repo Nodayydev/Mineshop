@@ -1,16 +1,63 @@
 menus:
-  categories-title: '&8Shop kategóriák'
+  categories-name: 'Szerver shop'
+  categories-color: 'E0E0E0'
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    displayname: ' '
+  category-heads:
+    building: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWVhYTlhYzE1NzU4ZDUxNzdhODk2NjA1OTg1ZTk4YmVhYzhmZWUwZTZiMmM2OGE4ZGMxZjNjOTFjMDc5ZmI4OSJ9fX0='
+    decoration: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTUzODllNGIyMzdkYWVkYWRjNmJjZTM5MWRjNDc4ZWRkZjYxYzQ2YWYyZDlmZTI4MDE1OWIzM2E2MTU3N2FlNSJ9fX0='
+    farming: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjkxODBjMDVjY2I1YTVlNjQzNWFhNWMxOTg3NDIxNjZhYjk4MTkwNGM1NmJlODY5NDNmOGZhYzE1MzQ2OTBmNiJ9fX0='
+    magic: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTdhZTkzZWY1MjA1ZGFiNGVmNTNmZjQ0ZjVlZGU3MzRmZjIyMDlmMmZiYjc5MjE3NmFjNzAyNjFlMTM3M2Y0YiJ9fX0='
+    misc: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDJmMjc1MmNkZjhiYjY2NWEzZWNhYjA3YzEyNjFhOGU1OTRkYTc5MTdiY2FmNTYyNjc0N2EwOTcyMTk2MDk5MyJ9fX0='
+    mobs: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjlkNzA0YWViN2FhMGNmMTVjOTVlNmU2Y2U4ZGRkZWI4MjBmN2IzMjZmMmUyODIwNWQ5NDJhYTQ1ZjkzZDgwZSJ9fX0='
+    resources: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU0Nzg0ZmI0NzM0Nzg0NzQzYmYzMDI2NDlmYjU3MDAxNzFlYWY2Njc4NjFhYjJiMjVjZTlhZWU3YTEzODE2MCJ9fX0='
+    storage: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2YxMjg1NDA4MzliZDFiNzA5MzAzNTMxMTJhM2I4ZDI5NTcxM2MwZWVjZTYxNWZkNGEwMzQwYTAwZDhkNTVlMiJ9fX0='
+    redstone: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjdjZDcyMDMwMDVhNmZhM2EyODIxNTk3MGE2N2U1NjQ1MzdhYzBjMjcxMTgxM2I2MjZkOTUxNmQyNWY2YTU3MyJ9fX0='
+    eladolada: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjc0MmQ1NWRlNWFlNTY0OWMwNjlhODAzNzM0ODI4ZmU0ZmI1OGQyMjgyNWM0NDVhNmE3NjA4MjQ5OWZhYTI1OSJ9fX0='
+    Z_EverythingElse: ''
+  item-layout:
+    - '0 0 0 0 0 0 0 0 0'
+    - '0 1 1 1 1 1 1 1 0'
+    - '0 1 1 1 1 1 1 1 0'
+    - '0 1 1 1 1 1 1 1 0'
+    - '0 0 0 0 0 0 0 0 0'
+  category-head-pack: 1
 economy:
   currency-symbol: '$'
-  sales-scale: 500.0
+  sale-drop-per-item-percent: 0.01
+  buy-rise-per-item-percent: 0.1
+  linked-drop-ratio: 0.01
   minimum-multiplier: 0.2
-  maximum-multiplier: 1.5
   recovery-half-life-hours: 168.0
+sell-chest:
+  tiers:
+    '1':
+      name: 'Egyszeres eladó láda'
+      base-price: 100000
+      payout: 0.70
+      interval-ticks: 12
+      icon: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTFlNTFkY2RjNjg3ZDNhYjdkNTk5ZmI3NGZmMzYyZjkwMGRhZmQyOTRkYTExZDIyNDZmNTcxOTQ0YWQ3MzcxMSJ9fX0='
+      command: '/minecraft:give @p minecraft:player_head[minecraft:custom_name={text:"Silver Treasure Chest",color:"gold",underlined:true,bold:true,italic:false},minecraft:lore=[{text:"Custom Head ID: 50413",color:"gray",italic:false},{text:"www.minecraft-heads.com",color:"blue",italic:false}],profile={properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTFlNTFkY2RjNjg3ZDNhYjdkNTk5ZmI3NGZmMzYyZjkwMGRhZmQyOTRkYTExZDIyNDZmNTcxOTQ0YWQ3MzcxMSJ9fX0="}]}] 1'
+    '2':
+      name: 'Kétszeres eladó láda'
+      base-price: 500000
+      payout: 0.80
+      interval-ticks: 8
+      icon: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJlZTkyOWU2NDEwN2ZmYjVmYjk0NTAwZmM2NDAyZGFmZDE3ZjNiNGIxOGYxZjliMmM4YzAxZWQ5YWRhZGNjYiJ9fX0='
+      command: '/minecraft:give @p minecraft:player_head[minecraft:custom_name={text:"Emerald Treasure Chest",color:"gold",underlined:true,bold:true,italic:false},minecraft:lore=[{text:"Custom Head ID: 50412",color:"gray",italic:false},{text:"www.minecraft-heads.com",color:"blue",italic:false}],profile={properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjJlZTkyOWU2NDEwN2ZmYjVmYjk0NTAwZmM2NDAyZGFmZDE3ZjNiNGIxOGYxZjliMmM4YzAxZWQ5YWRhZGNjYiJ9fX0="}]}] 1'
+    '3':
+      name: 'Háromszoros eladó láda'
+      base-price: 1000000
+      payout: 0.90
+      interval-ticks: 4
+      icon: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzQwNmU0NTMxOGU5YTRhNmJmZTEzMmYyMDJmZTNjZWFjMTVkMTFlYWVkYmVmMWViMDZhMzc2ZGI0MzMwOTBhOCJ9fX0='
+      command: '/minecraft:give @p minecraft:player_head[minecraft:custom_name={text:"Golden Treasure Chest",color:"gold",underlined:true,bold:true,italic:false},minecraft:lore=[{text:"Custom Head ID: 50411",color:"gray",italic:false},{text:"www.minecraft-heads.com",color:"blue",italic:false}],profile={properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzQwNmU0NTMxOGU5YTRhNmJmZTEzMmYyMDJmZTNjZWFjMTVkMTFlYWVkYmVmMWViMDZhMzc2ZGI0MzMwOTBhOCJ9fX0="}]}] 1'
 economy-reset:
   enabled: true
   interval-months: 3
+  reset-balances: true
 storage:
-  # sqlite = helyi adatbázisfájl, mysql = távoli MySQL/MariaDB, yaml = régi sales.yml mód
   type: sqlite
   sqlite:
     file: data/economy.db
