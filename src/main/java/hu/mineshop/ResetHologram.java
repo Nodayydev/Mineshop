@@ -17,7 +17,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
@@ -51,7 +50,7 @@ final class ResetHologram implements Listener {
         Bukkit.getPluginManager().registerEvents(this, this.plugin);
         this.removeTaggedDisplays();
         this.ensureDisplay();
-        this.updateTask = Bukkit.getScheduler().runTaskTimer(this.plugin, this::update, 20L, 20L);
+        this.updateTask = Bukkit.getScheduler().runTaskTimer(this.plugin, this::tick, 20L, 20L);
     }
 
     void stop() {
@@ -63,7 +62,7 @@ final class ResetHologram implements Listener {
     }
 
     void set(org.bukkit.entity.Player player) {
-        Location location = player.getLocation();
+        Location location = player.getLocation().clone().add(0, 1.5, 0);
         this.settings.set("world", location.getWorld().getName());
         this.settings.set("x", location.getX());
         this.settings.set("y", location.getY());
@@ -77,6 +76,7 @@ final class ResetHologram implements Listener {
         }
         this.removeTaggedDisplays();
         this.ensureDisplay();
+        this.update();
         player.sendMessage("Az economy reset hologram elhelyezve.");
     }
 
@@ -96,6 +96,7 @@ final class ResetHologram implements Listener {
     @EventHandler
     public void onChunkLoad(ChunkLoadEvent event) {
         if (!this.hasPosition()) {
+            this.removeTaggedDisplays(event.getChunk());
             return;
         }
         Location saved = this.savedLocation();
@@ -109,7 +110,6 @@ final class ResetHologram implements Listener {
     }
 
     private void update() {
-        this.ensureDisplay();
         if (this.display == null || !this.display.isValid()) {
             return;
         }
@@ -127,6 +127,11 @@ final class ResetHologram implements Listener {
             rendered.add(MINI_MESSAGE.deserialize(text));
         }
         this.display.text(Component.join(JoinConfiguration.newlines(), rendered));
+    }
+
+    private void tick() {
+        this.ensureDisplay();
+        this.update();
     }
 
     private void ensureDisplay() {
@@ -155,18 +160,20 @@ final class ResetHologram implements Listener {
         }
         if (existing != null) {
             this.display = existing;
+            this.update();
             return;
         }
         this.display = world.spawn(location, TextDisplay.class, textDisplay -> {
             textDisplay.getPersistentDataContainer().set(this.markerKey, PersistentDataType.BYTE, (byte) 1);
             textDisplay.setBillboard(Display.Billboard.CENTER);
             textDisplay.setAlignment(TextDisplay.TextAlignment.CENTER);
-            textDisplay.setSeeThrough(true);
+            textDisplay.setSeeThrough(false);
             textDisplay.setShadowed(false);
             textDisplay.setDefaultBackground(false);
             textDisplay.setPersistent(true);
             textDisplay.setGravity(false);
         });
+        this.update();
     }
 
     private boolean hasPosition() {

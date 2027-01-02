@@ -237,12 +237,10 @@ final class SpawnerPurge {
 
                byte[] header = new byte[4096];
 
-               label78:
                try (InputStream in = Files.newInputStream(file.toPath())) {
-                  if (in.readNBytes(header, 0, header.length) >= header.length) {
-                     break label78;
+                  if (in.readNBytes(header, 0, header.length) != header.length) {
+                     continue;
                   }
-                  continue;
                } catch (IOException var21) {
                   continue;
                }

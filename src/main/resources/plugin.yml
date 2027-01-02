@@ -13,7 +13,7 @@ commands:
     aliases: [mineshop, ms]
   economyreset:
     description: Az economy reset azonnali futtatása
-    usage: /economyreset
+    usage: /economyreset [hologram <set|remove>]
     permission: mineshop.economyreset
 permissions:
   mineshop.use:
